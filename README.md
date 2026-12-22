@@ -17,6 +17,7 @@ Everything runs on a laptop (tested on an 8 GB Apple-silicon Mac) with the small
 | folder | what it builds | blog post |
 |---|---|---|
 | [`guardrail/`](guardrail/) | Train the model on BANKING77, then teach it to say **"I don't know"** to off-topic messages | *My banking bot was 93% sure about the weather* |
+| [`logit_scale/`](logit_scale/) | The one number before the softmax: why a cosine needs a **scale**, and how to set it (constant, learned, learned as log s, with a ceiling) | *The number before the softmax decided whether my model learned* |
 
 ## Quick start
 
@@ -32,3 +33,14 @@ python 03_auroc_scores.py
 ```
 
 See [`guardrail/README.md`](guardrail/README.md) for what each step does.
+
+The `logit_scale/` experiments reuse the vectors cached by `guardrail/01_embed_banking77.py`, so run that
+step first, then:
+
+```bash
+cd logit_scale
+python run_experiments.py all       # ~20-30 min on a laptop CPU, or run one: sweep | learn | clamp | small | ceiling
+python summarize.py
+```
+
+See [`logit_scale/README.md`](logit_scale/README.md) for the details.
