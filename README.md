@@ -18,6 +18,7 @@ Everything runs on a laptop (tested on an 8 GB Apple-silicon Mac) with the small
 |---|---|---|
 | [`guardrail/`](guardrail/) | Train the model on BANKING77, then teach it to say **"I don't know"** to off-topic messages | *My banking bot was 93% sure about the weather* |
 | [`logit_scale/`](logit_scale/) | The one number before the softmax: why a cosine needs a **scale**, and how to set it (constant, learned, learned as log s, with a ceiling) | *The number before the softmax decided whether my model learned* |
+| [`mini_clm/`](mini_clm/) | The whole thing in one place: the loss with duplicate masking, hard negatives, `route(message, k)`, adding an option without retraining, and the "I don't know" guard. 79.4% top-1 on 77 intents | *Can a tiny model pick the answer instead of writing it?* |
 
 ## Quick start
 
@@ -44,3 +45,5 @@ python summarize.py
 ```
 
 See [`logit_scale/README.md`](logit_scale/README.md) for the details.
+
+`mini_clm/` also reuses those cached vectors; see [`mini_clm/README.md`](mini_clm/README.md).

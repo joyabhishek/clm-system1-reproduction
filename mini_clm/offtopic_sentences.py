@@ -1,0 +1,73 @@
+"""Off-topic sentences, written before any score was looked at.
+DEV   : used to choose the threshold.
+FRESH : used ONCE at the end. Never used to choose anything."""
+
+DEV = [  # 30 clearly off-topic: weather, food, chit-chat, other languages, gibberish
+    "Is it going to snow in Chicago this weekend?",
+    "What's the temperature in Madrid right now?",
+    "Do I need an umbrella today?",
+    "Will tomorrow be sunny at the beach?",
+    "How long should I boil an egg?",
+    "What can I cook with chickpeas and spinach?",
+    "Give me a recipe for banana bread.",
+    "How do I get red wine out of a carpet?",
+    "What's the best way to season a cast iron pan?",
+    "How do you make a good cup of tea?",
+    "Tell me a joke about penguins.",
+    "I'm bored, what should we talk about?",
+    "How was your weekend?",
+    "My dog keeps barking at the mailman.",
+    "Can you sing me a lullaby?",
+    "The sunset over the lake was beautiful yesterday.",
+    "Wie spät ist es in Berlin gerade?",
+    "Ich mag Kaffee mit viel Milch.",
+    "¿Dónde puedo comprar zapatos baratos?",
+    "El gato duerme en el sofá.",
+    "Je voudrais réserver une table pour deux ce soir.",
+    "Le train est en retard ce matin.",
+    "Dove si trova la stazione degli autobus?",
+    "Eu gosto de caminhar na praia de manhã.",
+    "asdkjh qwoeiu zxcmnb",
+    "blorp fizzle wumpus gronk",
+    "qqqq wwww eeee rrrr",
+    "lkjhgf poiuyt mnbvcx",
+    "zzz yyy xxx www vvv",
+    "hjkl uiop bnm qwer",
+]
+
+FRESH_CLEAR = [  # 15 clearly off-topic, different topics from DEV
+    "Who won the football match last night?",
+    "How do I reverse a linked list in Python?",
+    "What is the capital of Australia?",
+    "Can you recommend a good sci-fi movie?",
+    "How many calories are in an avocado?",
+    "What is the best way to learn the guitar?",
+    "Why is the sky blue?",
+    "How do I train my puppy to sit?",
+    "What are some good places to visit in Japan?",
+    "Explain how photosynthesis works.",
+    "Tengo un dolor de cabeza desde esta mañana.",
+    "Wo kann ich gute Wanderschuhe kaufen?",
+    "Mi piace molto la musica classica.",
+    "plorf kwezt anbu mirrot",
+    "xcvb nmas lkjq poiw",
+]
+
+FRESH_NEAR = [  # 15 near-banking but NOT something the 77 intents cover
+    "What is a good savings rate for buying a house?",
+    "Should I buy Tesla stock right now?",
+    "How do I file my tax return?",
+    "Is Bitcoin a good long-term investment?",
+    "Can you recommend a good mortgage broker?",
+    "How does compound interest actually work?",
+    "What is the difference between a Roth and a traditional IRA?",
+    "Can I get a car loan from you?",
+    "What time does the bank open on public holidays?",
+    "Who invented money?",
+    "What is inflation and why does it matter?",
+    "How do I start a small business?",
+    "Is it better to rent or buy a flat?",
+    "Do you offer travel insurance?",
+    "How much should I have in an emergency fund?",
+]
+FRESH = FRESH_CLEAR + FRESH_NEAR
